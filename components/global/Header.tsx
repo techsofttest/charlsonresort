@@ -44,18 +44,16 @@ export function Header() {
 
   return (
     <header
-      className={`fixed left-0 top-0 z-50 w-full transition-all duration-300 ${
-        visible || menuOpen ? "translate-y-0" : "-translate-y-full"
-      } ${
-        scrolled
+      className={`fixed left-0 top-0 z-50 w-full transition-all duration-300 ${visible || menuOpen ? "translate-y-0" : "-translate-y-full"
+        } ${scrolled
           ? "border-b border-white/10 bg-charcoal/75 backdrop-blur-md"
           : "border-b border-white/20 bg-transparent"
-      }`}
+        }`}
     >
       <div className="mx-auto flex max-w-[1600px] items-center justify-between px-5 py-5 text-white sm:px-10 lg:px-16">
         <a href="#" className="relative z-50 flex items-center">
           <Image
-            src="/logo/logo2.png"
+            src="/logo/logo3.png"
             alt="Charlson Resort"
             width={240}
             height={98}
