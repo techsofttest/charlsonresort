@@ -22,18 +22,23 @@ export function Contact() {
           />
 
           <div className="mt-12 space-y-7">
-            <a
-              href="tel:+910000000000"
-              className="flex items-start gap-5 transition hover:text-gold"
-            >
+            <div className="flex items-start gap-5">
               <Phone className="mt-1 text-charcoal" size={22} />
               <div>
                 <p className="text-sm text-muted">Call us</p>
-                <p className="mt-1 text-lg font-semibold">
-                  +91 XXXXX XXXXX
-                </p>
+                <div className="mt-1 flex flex-col gap-1 text-lg font-semibold">
+                  <a href="tel:+918136939909" className="transition hover:text-gold">
+                    +91 81369 39909
+                  </a>
+                  <a href="tel:+914865263008" className="transition hover:text-gold">
+                    +91 4865 263 008
+                  </a>
+                  <a href="tel:+919400007878" className="transition hover:text-gold">
+                    +91 94000 07878
+                  </a>
+                </div>
               </div>
-            </a>
+            </div>
 
             <div className="flex items-start gap-5">
               <MapPin className="mt-1 text-charcoal" size={23} />

@@ -35,7 +35,7 @@ export function Reviews() {
       onMouseLeave={() => setIsHovering(false)}
       onMouseMove={handleMouseMove}
       onClick={handleSectionClick}
-      className="relative overflow-hidden bg-charcoal py-28 text-white lg:cursor-none lg:py-36"
+      className="relative overflow-hidden bg-[#162920] py-28 text-white lg:cursor-none lg:py-36"
     >
       <div
         style={{ fontFamily: '"Forum", Georgia, serif' }}

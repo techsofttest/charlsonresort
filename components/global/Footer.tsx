@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 export function Footer() {
 
   return (
-    <footer className="relative overflow-hidden bg-charcoal text-white">
+    <footer className="relative overflow-hidden bg-[#3d2e1a] text-white">
       <div className="mx-auto max-w-[1450px] px-6 pt-20 pb-10 sm:px-10 lg:px-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
           <div className="flex flex-col items-start">
@@ -14,7 +14,7 @@ export function Footer() {
               alt="Charlson Resort"
               width={320}
               height={132}
-              className="h-28 w-auto object-contain brightness-0 invert sm:h-32"
+              className="h-28 w-auto object-contain sm:h-32"
             />
             <p className="mt-4 max-w-xs text-sm leading-6 text-white/65">
               A serene mountain escape in Munnar, crafted for slow mornings and
@@ -154,10 +154,26 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="tel:+910000000000"
+                  href="tel:+918136939909"
                   className="transition hover:text-gold-light"
                 >
-                  +91 XXXXX XXXXX
+                  +91 81369 39909
+                </a>
+              </li>
+              <li>
+                <a
+                  href="tel:+914865263008"
+                  className="transition hover:text-gold-light"
+                >
+                  +91 4865 263 008
+                </a>
+              </li>
+              <li>
+                <a
+                  href="tel:+919400007878"
+                  className="transition hover:text-gold-light"
+                >
+                  +91 94000 07878
                 </a>
               </li>
               <li>

@@ -26,8 +26,8 @@ export type ButtonProps = AnchorButtonProps | NativeButtonProps;
 
 const variantToneClasses: Record<ButtonVariant, Record<ButtonTone, string>> = {
   primary: {
-    dark: "bg-charcoal text-white",
-    light: "bg-white text-charcoal",
+    dark: "bg-sky-500 text-white",
+    light: "bg-sky-300 text-charcoal",
   },
   secondary: {
     dark: "border border-charcoal bg-transparent text-charcoal",

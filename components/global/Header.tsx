@@ -60,7 +60,7 @@ export function Header() {
             width={240}
             height={98}
             priority
-            className="h-16 w-auto object-contain brightness-0 invert sm:h-20"
+            className="h-16 w-auto object-contain sm:h-20"
           />
         </a>
 
