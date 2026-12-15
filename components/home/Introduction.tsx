@@ -17,15 +17,15 @@ export function Introduction() {
           transition={{ duration: 0.6 }}
           className="relative lg:col-span-5"
         >
-          <div className="image-reveal relative h-[360px] sm:h-[440px]">
+          <div className="image-reveal relative h-[360px] overflow-hidden rounded-xl sm:h-[440px]">
             <img
               src={images.mountain}
               alt="Green mountain landscape"
               className="h-full w-full object-cover"
             />
           </div>
-          <div className="absolute -bottom-8 -right-2 w-1/2 border-[8px] border-cream sm:-right-8">
-            <div className="image-reveal h-40 sm:h-52">
+          <div className="absolute -bottom-8 -right-2 w-1/2 rounded-xl border-[8px] border-cream sm:-right-8">
+            <div className="image-reveal h-40 overflow-hidden rounded-lg sm:h-52">
               <img
                 src={images.resort}
                 alt="Beautiful resort surroundings"
