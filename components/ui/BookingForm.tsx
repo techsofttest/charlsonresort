@@ -58,9 +58,9 @@ export function BookingForm() {
   }
 
   return (
-    <div className="relative z-20 mx-auto w-full max-w-4xl rounded-sm bg-white p-3 shadow-none sm:p-4">
-      <div className="grid gap-3 lg:grid-cols-[1fr_1fr_1.5fr_auto] lg:items-stretch lg:gap-4">
-        <div className="space-y-1 lg:border-r lg:border-charcoal/15 lg:pr-4">
+    <div className="relative z-20 mx-auto w-full max-w-4xl rounded-2xl bg-white p-0 shadow-none">
+      <div className="grid lg:grid-cols-[1fr_1fr_1.5fr_auto] lg:items-stretch">
+        <div className="space-y-1 p-3 sm:p-4 lg:border-r lg:border-charcoal/15">
           <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-charcoal">
             <CalendarDays size={14} className="text-charcoal" />
             Check in
@@ -74,7 +74,7 @@ export function BookingForm() {
           />
         </div>
 
-        <div className="space-y-1 lg:border-r lg:border-charcoal/15 lg:pr-4">
+        <div className="space-y-1 p-3 sm:p-4 lg:border-r lg:border-charcoal/15">
           <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-charcoal">
             <CalendarDays size={14} className="text-charcoal" />
             Check out
@@ -88,7 +88,10 @@ export function BookingForm() {
           />
         </div>
 
-        <div className="relative space-y-1" ref={dropdownRef}>
+        <div
+          className="relative space-y-1 p-3 sm:p-4 lg:border-r lg:border-charcoal/15"
+          ref={dropdownRef}
+        >
           <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-charcoal">
             <Users size={14} className="text-charcoal" />
             Guests &amp; Rooms
@@ -105,9 +108,8 @@ export function BookingForm() {
             </span>
             <ChevronDown
               size={16}
-              className={`ml-2 shrink-0 text-charcoal transition-transform ${
-                occupancyOpen ? "rotate-180" : ""
-              }`}
+              className={`ml-2 shrink-0 text-charcoal transition-transform ${occupancyOpen ? "rotate-180" : ""
+                }`}
             />
           </button>
 
@@ -209,16 +211,14 @@ export function BookingForm() {
           )}
         </div>
 
-        <Button
+        <button
+          type="button"
           onClick={handleSearch}
-          variant="primary"
-          tone="dark"
-          size="md"
-          className="h-full min-h-11"
+          className="flex h-full min-h-11 items-center justify-center gap-2.5 rounded-b-2xl bg-sky-500 px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-sky-600 lg:rounded-bl-none lg:rounded-r-2xl"
         >
           Check availability
           <ArrowRight size={16} />
-        </Button>
+        </button>
       </div>
     </div>
   );

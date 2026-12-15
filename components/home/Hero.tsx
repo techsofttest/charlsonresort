@@ -1,61 +1,263 @@
 "use client";
 
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { motion } from "framer-motion";
-import { BookingForm } from "@/components/ui/BookingForm";
-import { images } from "./data";
+import { useEffect, useState } from "react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Heart,
+  MapPin,
+  Share2,
+  Star,
+  X,
+} from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Button } from "@/components/ui/Button";
+import { gallery, images, testimonials } from "./data";
 
 export function Hero() {
+  const [reviewIndex, setReviewIndex] = useState(0);
+  const [modalIndex, setModalIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setReviewIndex((prev) => (prev + 1) % testimonials.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const featuredReview = testimonials[reviewIndex];
+
   return (
-    <section className="relative z-30 flex min-h-[500px] items-center bg-charcoal sm:min-h-[540px] lg:min-h-[580px]">
-      <div className="absolute inset-0 overflow-hidden">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster={images.hero}
-          className="h-full w-full object-cover"
-        >
-          <source
-            src="/hero/b1.mp4"
-            type="video/mp4"
-          />
-        </video>
-        <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/30 to-black/10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/20" />
-      </div>
-
-      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 pb-12 pt-24 sm:px-10 lg:px-16">
+    <section className="relative z-10 bg-white pb-12 pt-16 text-charcoal">
+      <div className="mx-auto max-w-[1450px] px-6 sm:px-10 lg:px-16">
         <motion.div
-          initial={{ opacity: 0, y: 35 }}
+          initial={{ opacity: 0.01, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
-          className="mx-auto max-w-4xl text-center"
+          transition={{ duration: 0.5 }}
+          className="flex flex-col justify-between gap-4 pb-5 sm:flex-row sm:items-start"
         >
+          <div>
+            <div className="mb-1.5 flex items-center gap-1 text-amber-400">
+              {[1, 2, 3, 4, 5].map((star) => (
+                <Star key={star} size={14} fill="currentColor" />
+              ))}
+            </div>
 
-          <h1
-            style={{ fontFamily: '"Forum", Georgia, serif' }}
-            className="font-display text-5xl font-medium leading-[0.95] tracking-tight text-white sm:text-6xl lg:text-7xl"
-          >
-            Where the mist
-            <br />meets stillness.
-          </h1>
+            <h1
+              style={{ fontFamily: '"Forum", Georgia, serif' }}
+              className="font-display text-3xl font-medium tracking-tight text-charcoal sm:text-4xl"
+            >
+              Charlson Resort, Munnar
+            </h1>
 
-          <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-white/85 sm:text-base">
-            Wake up to the mountains. Breathe in the stillness. <br />
-            Discover a stay surrounded by the timeless beauty of Munnar.
-          </p>
+            <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-sm text-muted">
+              <MapPin size={15} className="shrink-0 text-sky-600" />
+              <span>Munnar, Kerala, India –</span>
+              <a
+                href="#contact"
+                className="font-semibold text-sky-600 hover:underline"
+              >
+                Great location - show map
+              </a>
+            </p>
+          </div>
+
+          <div className="flex items-center gap-3 self-start">
+            <button
+              type="button"
+              aria-label="Share resort"
+              className="flex h-10 w-10 items-center justify-center rounded-sm text-sky-600 transition hover:bg-sky-50"
+            >
+              <Share2 size={20} />
+            </button>
+            <Button href="#rooms" variant="primary" tone="dark" size="sm">
+              Reserve
+            </Button>
+          </div>
         </motion.div>
 
-        <div className="mt-8 sm:mt-10" id="booking">
-          <BookingForm />
+        <div className="grid gap-3 lg:grid-cols-[1fr_300px]">
+          <div>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+              <div className="image-reveal h-[260px] overflow-hidden rounded-xl sm:col-span-2 sm:h-[380px]">
+                <img
+                  src={images.hero}
+                  alt="Charlson Resort Munnar"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-1">
+                <div className="image-reveal h-[140px] overflow-hidden rounded-xl sm:h-[186px]">
+                  <img
+                    src={images.room1}
+                    alt="Deluxe Mountain Room"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="image-reveal h-[140px] overflow-hidden rounded-xl sm:h-[186px]">
+                  <img
+                    src={images.dining}
+                    alt="Resort Dining"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-2 grid grid-cols-5 gap-2">
+              {[
+                images.mountain,
+                images.room2,
+                images.room3,
+                images.tea,
+              ].map((src, idx) => (
+                <a
+                  key={idx}
+                  href="#gallery"
+                  className="image-reveal h-20 overflow-hidden rounded-lg sm:h-24"
+                >
+                  <img
+                    src={src}
+                    alt={`Charlson Resort view ${idx + 1}`}
+                    className="h-full w-full object-cover"
+                  />
+                </a>
+              ))}
+              <button
+                type="button"
+                onClick={() => setModalIndex(0)}
+                className="relative h-20 overflow-hidden rounded-lg text-left sm:h-24"
+                aria-label="Open photo gallery modal"
+              >
+                <img
+                  src={images.experience}
+                  alt="More photos"
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 flex items-center justify-center bg-black/55 text-xs font-bold text-white underline underline-offset-2 sm:text-sm">
+                  +24 photos
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-1 flex-col justify-between rounded-xl border border-line bg-white p-4">
+              <div>
+                <div className="border-b border-line pb-3">
+                  <h3
+                    style={{ fontFamily: '"Forum", Georgia, serif' }}
+                    className="font-display text-2xl font-medium text-charcoal"
+                  >
+                    Guest Reflections
+                  </h3>
+                </div>
+
+                <div className="py-4">
+                  <p className="text-xs font-semibold text-charcoal">
+                    Guests who stayed here loved
+                  </p>
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={reviewIndex}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      <p className="mt-2 text-xs leading-5 text-muted">
+                        “{featuredReview.quote}”
+                      </p>
+                      <p className="mt-3 text-xs font-semibold text-charcoal">
+                        {featuredReview.name} ·{" "}
+                        <span className="font-normal text-muted">
+                          {featuredReview.location}
+                        </span>
+                      </p>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between border-t border-line pt-3 text-xs">
+                <span className="font-semibold text-charcoal">
+                  Check-in: 2:00 PM
+                </span>
+                <span className="text-muted">Check-out: 11:00 AM</span>
+              </div>
+            </div>
+
+            <div className="relative h-44 overflow-hidden rounded-xl border border-line bg-cream">
+              <iframe
+                title="Map showing Munnar, Kerala"
+                src="https://www.google.com/maps?q=Munnar,Kerala,India&output=embed"
+                className="h-full w-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+              <div className="absolute inset-x-0 bottom-3 flex justify-center">
+                <Button href="#contact" variant="primary" tone="dark" size="sm">
+                  Show on map
+                </Button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="absolute bottom-8 right-8 hidden items-center gap-4 text-white/80 lg:flex">
-        <span className="text-sm">Munnar, Kerala</span>
-      </div>
+      <AnimatePresence>
+        {modalIndex !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-5"
+            onClick={() => setModalIndex(null)}
+          >
+            <button
+              type="button"
+              aria-label="Close modal"
+              className="absolute right-6 top-6 text-white"
+              onClick={() => setModalIndex(null)}
+            >
+              <X size={28} />
+            </button>
+
+            <button
+              type="button"
+              aria-label="Previous photo"
+              className="absolute left-4 z-10 text-white sm:left-10"
+              onClick={(e) => {
+                e.stopPropagation();
+                setModalIndex(
+                  (modalIndex - 1 + gallery.length) % gallery.length
+                );
+              }}
+            >
+              <ChevronLeft size={34} />
+            </button>
+
+            <img
+              src={gallery[modalIndex]}
+              alt={`Charlson Resort photo ${modalIndex + 1}`}
+              className="max-h-[85vh] max-w-full rounded-xl object-contain"
+              onClick={(e) => e.stopPropagation()}
+            />
+
+            <button
+              type="button"
+              aria-label="Next photo"
+              className="absolute right-4 z-10 text-white sm:right-10"
+              onClick={(e) => {
+                e.stopPropagation();
+                setModalIndex((modalIndex + 1) % gallery.length);
+              }}
+            >
+              <ChevronRight size={34} />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

@@ -35,7 +35,7 @@ export function Rooms() {
               transition={{ duration: 0.6, delay: index * 0.12 }}
               className="group"
             >
-              <div className="image-reveal relative h-[280px] overflow-hidden sm:h-[320px]">
+              <div className="image-reveal relative h-[280px] overflow-hidden rounded-xl sm:h-[320px]">
                 <img
                   src={room.image}
                   alt={room.name}

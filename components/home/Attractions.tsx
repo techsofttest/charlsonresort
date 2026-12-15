@@ -110,7 +110,7 @@ export function Attractions() {
                     className="group min-w-0 flex-[0_0_85%] pl-6 sm:flex-[0_0_50%] lg:flex-[0_0_33.333%]"
                   >
                     <div
-                      className={`image-reveal relative overflow-hidden transition-[height] duration-500 ease-out ${
+                      className={`image-reveal relative overflow-hidden rounded-xl transition-[height] duration-500 ease-out ${
                         isMiddle ? "h-[420px]" : "h-[340px]"
                       }`}
                     >

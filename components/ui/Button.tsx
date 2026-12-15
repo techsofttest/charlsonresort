@@ -26,12 +26,13 @@ export type ButtonProps = AnchorButtonProps | NativeButtonProps;
 
 const variantToneClasses: Record<ButtonVariant, Record<ButtonTone, string>> = {
   primary: {
-    dark: "bg-sky-500 text-white",
-    light: "bg-sky-300 text-charcoal",
+    dark: "rounded-lg bg-sky-500 text-white",
+    light: "rounded-lg bg-sky-300 text-charcoal",
   },
   secondary: {
-    dark: "border border-charcoal bg-transparent text-charcoal",
-    light: "border border-white/40 bg-transparent text-white hover:border-white/70",
+    dark: "rounded-lg border border-charcoal bg-transparent text-charcoal",
+    light:
+      "rounded-lg border border-white/40 bg-transparent text-white hover:border-white/70",
   },
   tertiary: {
     dark: "relative bg-transparent pb-2 text-charcoal after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:bg-gold",

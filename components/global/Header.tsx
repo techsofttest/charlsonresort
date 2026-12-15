@@ -1,36 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { Menu, Phone, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
+import { BookingForm } from "@/components/ui/BookingForm";
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [visible, setVisible] = useState(true);
-  const lastScrollY = useRef(0);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const currentY = window.scrollY;
-      setScrolled(currentY > 20);
-
-      if (currentY <= 20) {
-        setVisible(true);
-      } else if (currentY < lastScrollY.current) {
-        setVisible(true);
-      } else if (currentY > lastScrollY.current) {
-        setVisible(false);
-      }
-
-      lastScrollY.current = currentY;
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const links = [
     ["About us", "#resort"],
@@ -43,57 +21,61 @@ export function Header() {
   ];
 
   return (
-    <header
-      className={`fixed left-0 top-0 z-50 w-full transition-all duration-300 ${visible || menuOpen ? "translate-y-0" : "-translate-y-full"
-        } ${scrolled
-          ? "border-b border-white/10 bg-charcoal/75 backdrop-blur-md"
-          : "border-b border-white/20 bg-transparent"
-        }`}
-    >
-      <div className="mx-auto flex max-w-[1600px] items-center justify-between px-5 py-5 text-white sm:px-10 lg:px-16">
-        <a href="#" className="relative z-50 flex items-center">
-          <Image
-            src="/logo/logo3.png"
-            alt="Charlson Resort"
-            width={240}
-            height={98}
-            priority
-            className="h-16 w-auto object-contain sm:h-20"
-          />
-        </a>
-
-        <nav className="hidden items-center gap-8 lg:flex">
-          {links.map(([label, href]) => (
-            <a
-              key={label}
-              href={href}
-              className="text-sm font-medium text-white/90 transition hover:text-gold-light"
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="hidden items-center gap-5 lg:flex">
-          <a
-            href="tel:+910000000000"
-            className="flex items-center gap-2 text-sm font-semibold"
-          >
-            <Phone size={16} />
-            Contact
+    <header className="relative z-50 w-full bg-[#003580] text-white">
+      <div className="mx-auto max-w-[1450px] px-5 pt-3 pb-0 sm:px-10 lg:px-16">
+        <div className="flex items-center justify-between gap-4">
+          <a href="#" className="relative z-50 flex shrink-0 items-center">
+            <Image
+              src="/logo/logo2.png"
+              alt="Charlson Resort"
+              width={260}
+              height={106}
+              priority
+              className="h-16 w-auto object-contain sm:h-20"
+            />
           </a>
-          <Button href="#booking" variant="primary" tone="light" size="md">
-            Book your stay
-          </Button>
+
+          <nav className="hidden flex-wrap items-center gap-1.5 lg:flex">
+            {links.map(([label, href], index) => (
+              <a
+                key={label}
+                href={href}
+                className={`rounded-full px-3.5 py-2 text-sm font-medium transition ${
+                  index === 0
+                    ? "border border-white/60 bg-white/15 text-white"
+                    : "text-white/90 hover:bg-white/10 hover:text-white"
+                }`}
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="hidden shrink-0 items-center gap-4 lg:flex">
+            <a
+              href="tel:+918136939909"
+              className="flex items-center gap-2 text-sm font-semibold text-white/90 transition hover:text-white"
+            >
+              <Phone size={16} />
+              +91 81369 39909
+            </a>
+            <Button href="#booking" variant="primary" tone="light" size="sm">
+              Book your stay
+            </Button>
+          </div>
+
+          <button
+            className="relative z-50 lg:hidden"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle navigation"
+          >
+            {menuOpen ? <X size={26} /> : <Menu size={26} />}
+          </button>
         </div>
 
-        <button
-          className="relative z-50 lg:hidden"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle navigation"
-        >
-          {menuOpen ? <X size={26} /> : <Menu size={26} />}
-        </button>
+        <div className="relative z-20 mx-auto -mt-10 max-w-4xl translate-y-1/2 rounded-2xl bg-white shadow-lg">
+          <BookingForm />
+        </div>
       </div>
 
       <AnimatePresence>
@@ -102,7 +84,7 @@ export function Header() {
             initial={{ opacity: 0, y: -15 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
-            className="absolute left-0 top-full flex w-full flex-col gap-6 bg-charcoal px-7 py-9 text-white lg:hidden"
+            className="absolute left-0 top-full flex w-full flex-col gap-5 bg-[#003580] px-7 py-8 text-white shadow-xl lg:hidden"
           >
             {links.map(([label, href]) => (
               <a
@@ -110,7 +92,7 @@ export function Header() {
                 href={href}
                 onClick={() => setMenuOpen(false)}
                 style={{ fontFamily: '"Forum", Georgia, serif' }}
-                className="font-display text-3xl"
+                className="font-display text-2xl"
               >
                 {label}
               </a>
