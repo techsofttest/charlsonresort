@@ -54,13 +54,13 @@ export function BookingForm() {
       rooms: String(roomsCount),
     });
 
-    window.location.href = `/booking?${params.toString()}`;
+    window.location.href = `/hotel?${params.toString()}`;
   }
 
   return (
     <div className="relative z-20 mx-auto w-full max-w-4xl rounded-2xl bg-white p-0 shadow-none">
       <div className="grid lg:grid-cols-[1fr_1fr_1.5fr_auto] lg:items-stretch">
-        <div className="space-y-1 p-3 sm:p-4 lg:border-r lg:border-charcoal/15">
+        <div className="space-y-0.5 px-3 py-2 sm:px-4 sm:py-2.5 lg:border-r lg:border-charcoal/15">
           <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-charcoal">
             <CalendarDays size={14} className="text-charcoal" />
             Check in
@@ -70,11 +70,11 @@ export function BookingForm() {
             value={checkIn}
             min={today || undefined}
             onChange={(e) => setCheckIn(e.target.value)}
-            className="w-full border-b border-charcoal/25 bg-transparent py-2 text-sm font-semibold text-black outline-none focus:border-gold"
+            className="w-full bg-transparent py-0.5 text-sm font-semibold text-black outline-none"
           />
         </div>
 
-        <div className="space-y-1 p-3 sm:p-4 lg:border-r lg:border-charcoal/15">
+        <div className="space-y-0.5 px-3 py-2 sm:px-4 sm:py-2.5 lg:border-r lg:border-charcoal/15">
           <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-charcoal">
             <CalendarDays size={14} className="text-charcoal" />
             Check out
@@ -84,12 +84,12 @@ export function BookingForm() {
             value={checkOut}
             min={checkIn || today || undefined}
             onChange={(e) => setCheckOut(e.target.value)}
-            className="w-full border-b border-charcoal/25 bg-transparent py-2 text-sm font-semibold text-black outline-none focus:border-gold"
+            className="w-full bg-transparent py-0.5 text-sm font-semibold text-black outline-none"
           />
         </div>
 
         <div
-          className="relative space-y-1 p-3 sm:p-4 lg:border-r lg:border-charcoal/15"
+          className="relative space-y-0.5 px-3 py-2 sm:px-4 sm:py-2.5 lg:border-r lg:border-charcoal/15"
           ref={dropdownRef}
         >
           <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-charcoal">
@@ -99,7 +99,7 @@ export function BookingForm() {
           <button
             type="button"
             onClick={() => setOccupancyOpen((prev) => !prev)}
-            className="flex w-full items-center justify-between border-b border-charcoal/25 py-2 text-left text-sm font-semibold text-black outline-none focus:border-gold"
+            className="flex w-full items-center justify-between py-0.5 text-left text-sm font-semibold text-black outline-none"
           >
             <span className="truncate">
               {adults} {adults === 1 ? "adult" : "adults"} · {children}{" "}
@@ -214,7 +214,7 @@ export function BookingForm() {
         <button
           type="button"
           onClick={handleSearch}
-          className="flex h-full min-h-11 items-center justify-center gap-2.5 rounded-b-2xl bg-sky-500 px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-sky-600 lg:rounded-bl-none lg:rounded-r-2xl"
+          className="flex h-full min-h-10 items-center justify-center gap-2.5 rounded-b-2xl bg-sky-500 px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-sky-600 lg:rounded-bl-none lg:rounded-r-2xl"
         >
           Check availability
           <ArrowRight size={16} />

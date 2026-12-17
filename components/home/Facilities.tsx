@@ -122,7 +122,7 @@ export function Facilities() {
                       {facility.description}
                     </p>
                     <Button
-                      href="#contact"
+                      href="/facilities"
                       variant="primary"
                       tone="light"
                       size="md"

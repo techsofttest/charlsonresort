@@ -1,6 +1,10 @@
+import { Suspense } from "react";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { CTASection } from "@/components/ui/CTASection";
-import { Rooms } from "@/components/home/Rooms";
+import {
+  HotelRoomsGrid,
+  HotelRoomsSkeleton,
+} from "@/components/hotel/HotelRoomsGrid";
 import { StayInclusions } from "@/components/hotel/StayInclusions";
 import { images } from "@/components/home/data";
 
@@ -13,7 +17,9 @@ export default function HotelPage() {
         description="Thoughtfully crafted spaces with warm interiors, private balconies, and uninterrupted views of Munnar's misty hills."
         image="/hero-banner/b2.jpg"
       />
-      <Rooms />
+      <Suspense fallback={<HotelRoomsSkeleton />}>
+        <HotelRoomsGrid />
+      </Suspense>
       <StayInclusions />
       <CTASection
         title="Need help choosing the right room?"

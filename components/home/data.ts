@@ -36,48 +36,108 @@ export const images = {
 
 export const rooms = [
   {
+    slug: "deluxe-mountain-room",
     name: "Deluxe Mountain Room",
     category: "A peaceful retreat",
     price: "₹4,500",
     guests: "2 Guests",
     beds: "1 King Bed",
+    availability: "3 rooms left",
     image: images.room1,
     description:
       "A thoughtfully designed room with warm interiors and beautiful mountain-inspired surroundings.",
     amenities: ["Mountain views", "King bed", "Private balcony"],
   },
   {
+    slug: "premium-valley-suite",
     name: "Premium Valley Suite",
     category: "Space to unwind",
     price: "₹6,500",
     guests: "3 Guests",
     beds: "1 King Bed",
+    availability: "2 suites left",
     image: images.room2,
     description:
       "An expansive suite designed for slow mornings, intimate moments and uninterrupted relaxation.",
     amenities: ["Valley views", "Living area", "Private balcony"],
   },
   {
+    slug: "luxury-family-villa",
     name: "Luxury Family Villa",
     category: "Together in nature",
     price: "₹8,500",
     guests: "4 Guests",
     beds: "2 Beds",
+    availability: "2 villas left",
     image: images.room3,
     description:
       "A spacious private escape for families, with carefully considered comforts and room to breathe.",
     amenities: ["Garden views", "Spacious interiors", "Family stay"],
   },
   {
+    slug: "mist-view-honeymoon-suite",
     name: "Mist View Honeymoon Suite",
     category: "Romantic sanctuary",
     price: "₹9,500",
     guests: "2 Guests",
     beds: "1 King Bed",
+    availability: "1 suite left",
     image: images.resort,
     description:
       "An intimate hilltop retreat with panoramic mist-covered valley views and a private sit-out.",
     amenities: ["Panoramic views", "Private sit-out", "King bed"],
+  },
+  {
+    slug: "tea-garden-cottage",
+    name: "Tea Garden Cottage",
+    category: "Surrounded by greenery",
+    price: "₹5,200",
+    guests: "2 Guests",
+    beds: "1 Queen Bed",
+    availability: "3 cottages left",
+    image: images.attraction1,
+    description:
+      "A cozy independent cottage nestled beside Munnar's rolling tea slopes with a private verandah.",
+    amenities: ["Tea garden view", "Private verandah", "Queen bed"],
+  },
+  {
+    slug: "forest-edge-studio",
+    name: "Forest Edge Studio",
+    category: "Quiet & secluded",
+    price: "₹5,800",
+    guests: "2 Guests",
+    beds: "1 King Bed",
+    availability: "2 studios left",
+    image: images.mountain,
+    description:
+      "Warm timber interiors opening directly onto the misty forest canopy for uninterrupted calm.",
+    amenities: ["Forest view", "Work desk", "King bed"],
+  },
+  {
+    slug: "grand-ridge-suite",
+    name: "Grand Ridge Suite",
+    category: "Elevated luxury",
+    price: "₹11,000",
+    guests: "4 Guests",
+    beds: "2 King Beds",
+    availability: "1 suite left",
+    image: images.resort,
+    description:
+      "Our flagship two-bedroom suite with a spacious living lounge and sweeping Western Ghats views.",
+    amenities: ["Panoramic deck", "Living lounge", "2 King beds"],
+  },
+  {
+    slug: "executive-valley-room",
+    name: "Executive Valley Room",
+    category: "Comfort & clarity",
+    price: "₹5,000",
+    guests: "2 Guests",
+    beds: "1 King Bed",
+    availability: "4 rooms left",
+    image: images.room1,
+    description:
+      "Thoughtfully appointed room with high-speed Wi-Fi, lounge seating, and morning valley views.",
+    amenities: ["Valley view", "Lounge chair", "King bed"],
   },
 ];
 

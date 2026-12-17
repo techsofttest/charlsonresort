@@ -53,6 +53,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         <Header />
+        <div className="h-[120px] bg-[#003580]" aria-hidden="true" />
         {children}
         <Footer />
         <FloatingContact />

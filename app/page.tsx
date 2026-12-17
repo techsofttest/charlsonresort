@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Hero } from "@/components/home/Hero";
 import { Introduction } from "@/components/home/Introduction";
 import { Rooms } from "@/components/home/Rooms";
@@ -14,7 +15,9 @@ export default function Home() {
       <main>
         <Hero />
         <Introduction />
-        <Rooms />
+        <Suspense fallback={<div className="py-20 text-center text-sm text-muted">Loading rooms...</div>}>
+          <Rooms />
+        </Suspense>
         <Experience />
         <Facilities />
         <Attractions />

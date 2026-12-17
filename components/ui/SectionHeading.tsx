@@ -17,7 +17,7 @@ export function SectionHeading({
         <div className="md:col-span-7">
           <h2
             style={{ fontFamily: '"Forum", Georgia, serif' }}
-            className={`font-display text-5xl font-medium leading-[0.98] tracking-tight sm:text-6xl lg:text-7xl ${
+            className={`font-display text-3xl font-medium leading-[1.02] tracking-tight sm:text-4xl lg:text-5xl ${
               light ? "text-white" : "text-charcoal"
             }`}
           >
@@ -41,7 +41,7 @@ export function SectionHeading({
     <div className="max-w-2xl">
       <h2
         style={{ fontFamily: '"Forum", Georgia, serif' }}
-        className={`font-display text-5xl font-medium leading-[0.98] tracking-tight sm:text-6xl lg:text-7xl ${
+        className={`font-display text-3xl font-medium leading-[1.02] tracking-tight sm:text-4xl lg:text-5xl ${
           light ? "text-white" : "text-charcoal"
         }`}
       >

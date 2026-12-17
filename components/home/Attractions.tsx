@@ -184,6 +184,18 @@ export function Attractions() {
             <ArrowRight size={17} />
           </Button>
         </motion.div>
+
+        <div className="mt-12 flex justify-center">
+          <Button
+            href="/attractions"
+            variant="secondary"
+            tone="dark"
+            size="md"
+          >
+            View all
+            <ArrowUpRight size={17} />
+          </Button>
+        </div>
       </div>
     </section>
   );

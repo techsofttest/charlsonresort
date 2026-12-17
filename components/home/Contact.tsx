@@ -1,11 +1,15 @@
 "use client";
 
-import { Clock, MapPin, Phone } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { ArrowUpRight, Clock, MapPin, Phone } from "lucide-react";
 import { motion } from "framer-motion";
 import { FaFacebookF, FaInstagram } from "react-icons/fa";
+import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function Contact() {
+  const pathname = usePathname();
+  const isContactPage = pathname === "/contact";
   return (
     <section id="contact" className="bg-white">
       <div className="mx-auto grid max-w-[1450px] gap-12 px-6 py-28 sm:px-10 lg:grid-cols-2 lg:items-center lg:gap-20 lg:px-16 lg:py-36">
@@ -80,6 +84,18 @@ export function Contact() {
             >
               <FaFacebookF size={20} />
             </a>
+            {!isContactPage && (
+              <Button
+                href="/contact"
+                variant="secondary"
+                tone="dark"
+                size="md"
+                className="ml-2"
+              >
+                Contact us
+                <ArrowUpRight size={17} />
+              </Button>
+            )}
           </div>
         </motion.div>
 

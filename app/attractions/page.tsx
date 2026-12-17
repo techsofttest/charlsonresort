@@ -1,6 +1,6 @@
 import { PageBanner } from "@/components/ui/PageBanner";
 import { CTASection } from "@/components/ui/CTASection";
-import { Attractions } from "@/components/home/Attractions";
+import { AttractionsGrid } from "@/components/attractions/AttractionsGrid";
 import { TravelTips } from "@/components/attractions/TravelTips";
 import { images } from "@/components/home/data";
 
@@ -13,7 +13,7 @@ export default function AttractionsPage() {
         description="Discover rolling tea plantations, misty viewpoints, waterfalls, and wildlife sanctuaries just a short drive from Charlson Resort."
         image="/hero-banner/b4.jpg"
       />
-      <Attractions />
+      <AttractionsGrid />
       <TravelTips />
       <CTASection
         title="Let us plan your Munnar itinerary"

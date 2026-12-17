@@ -1,12 +1,28 @@
 "use client";
 
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
+import { RoomCard } from "@/components/ui/RoomCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { rooms } from "./data";
 
 export function Rooms() {
+  const searchParams = useSearchParams();
+  const checkIn = searchParams.get("checkIn");
+  const checkOut = searchParams.get("checkOut");
+  const guestsParam = Number(searchParams.get("guests") || 0);
+  const hasFilter = Boolean(checkIn && checkOut);
+
+  const displayedRooms = hasFilter
+    ? rooms.filter((room) => {
+        const capacity = Number(room.guests.replace(/[^0-9]/g, "")) || 2;
+        return guestsParam > 0 ? capacity >= guestsParam : true;
+      })
+    : rooms;
+
   return (
     <section id="rooms" className="bg-white py-28 lg:py-36">
       <div className="mx-auto max-w-[1450px] px-6 sm:px-10 lg:px-16">
@@ -23,60 +39,34 @@ export function Rooms() {
             description="Find the space that feels like yours. Thoughtful comforts, warm interiors and a connection to the landscape."
             split
           />
+          {hasFilter && (
+            <div className="flex flex-wrap items-center gap-3 text-sm text-charcoal">
+              <span>
+                Showing available rooms for <strong>{checkIn}</strong> to{" "}
+                <strong>{checkOut}</strong>
+                {guestsParam > 0 ? ` (${guestsParam} guests)` : ""}
+              </span>
+              <Link
+                href="/hotel"
+                className="font-semibold text-sky-600 underline underline-offset-2"
+              >
+                Clear filter
+              </Link>
+            </div>
+          )}
         </motion.div>
 
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-          {rooms.map((room, index) => (
-            <motion.article
-              key={room.name}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.12 }}
-              className="group"
-            >
-              <div className="image-reveal relative h-[280px] overflow-hidden rounded-xl sm:h-[320px]">
-                <img
-                  src={room.image}
-                  alt={room.name}
-                  className="h-full w-full object-cover"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 to-transparent p-5 pt-20 text-white">
-                  <h3 style={{ fontFamily: '"Forum", Georgia, serif' }} className="font-display text-2xl">
-                    {room.name}
-                  </h3>
-                </div>
-              </div>
-
-              <div className="py-5">
-                <p className="text-sm leading-6 text-muted">
-                  {room.description}
-                </p>
-
-                <div className="mt-5 flex items-center justify-between">
-                  <div>
-                    <span className="text-xs text-muted">Starting from</span>
-                    <p style={{ fontFamily: '"Forum", Georgia, serif' }} className="font-display text-2xl font-semibold">
-                      {room.price}
-                      <span className="font-sans text-xs font-normal text-muted">
-                        {" "}
-                        / night
-                      </span>
-                    </p>
-                  </div>
-                  <Button
-                    href={`/checkout?room=${encodeURIComponent(room.name)}`}
-                    variant="primary"
-                    tone="dark"
-                    size="sm"
-                  >
-                    Book now
-                    <ArrowUpRight size={14} />
-                  </Button>
-                </div>
-              </div>
-            </motion.article>
+          {displayedRooms.slice(0, 4).map((room, index) => (
+            <RoomCard key={room.name} room={room} index={index} />
           ))}
+        </div>
+
+        <div className="mt-12 flex justify-center">
+          <Button href="/hotel" variant="secondary" tone="dark" size="md">
+            View all rooms
+            <ArrowUpRight size={17} />
+          </Button>
         </div>
       </div>
     </section>

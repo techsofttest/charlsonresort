@@ -28,7 +28,7 @@ export function Hero() {
   const featuredReview = testimonials[reviewIndex];
 
   return (
-    <section className="relative z-10 bg-white pb-12 pt-16 text-charcoal">
+    <section className="relative bg-white pb-12 pt-16 text-charcoal">
       <div className="mx-auto max-w-[1450px] px-6 sm:px-10 lg:px-16">
         <motion.div
           initial={{ opacity: 0.01, y: 16 }}
@@ -70,7 +70,7 @@ export function Hero() {
             >
               <Share2 size={20} />
             </button>
-            <Button href="#rooms" variant="primary" tone="dark" size="sm">
+            <Button href="/hotel" variant="primary" tone="dark" size="sm">
               Reserve
             </Button>
           </div>
@@ -190,13 +190,20 @@ export function Hero() {
             <div className="relative h-44 overflow-hidden rounded-xl border border-line bg-cream">
               <iframe
                 title="Map showing Munnar, Kerala"
-                src="https://www.google.com/maps?q=Munnar,Kerala,India&output=embed"
+                src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3928.923896242986!2d77.0412860750315!3d10.023138990083428!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTDCsDAxJzIzLjMiTiA3N8KwMDInMzcuOSJF!5e0!3m2!1sen!2sin!4v1797419059419!5m2!1sen!2sin"
                 className="h-full w-full border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
-              <div className="absolute inset-x-0 bottom-3 flex justify-center">
-                <Button href="#contact" variant="primary" tone="dark" size="sm">
+              <div className="absolute inset-x-0 bottom-3 z-10 flex justify-center">
+                <Button
+                  href="https://www.google.com/maps?q=10.023139,77.041286"
+                  target="_blank"
+                  rel="noreferrer"
+                  variant="primary"
+                  tone="dark"
+                  size="sm"
+                >
                   Show on map
                 </Button>
               </div>
