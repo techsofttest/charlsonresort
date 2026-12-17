@@ -65,7 +65,7 @@ export function Rooms() {
                     </p>
                   </div>
                   <Button
-                    href="#booking"
+                    href={`/checkout?room=${encodeURIComponent(room.name)}`}
                     variant="primary"
                     tone="dark"
                     size="sm"

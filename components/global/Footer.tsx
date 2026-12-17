@@ -154,14 +154,6 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="tel:+918136939909"
-                  className="transition hover:text-gold-light"
-                >
-                  +91 81369 39909
-                </a>
-              </li>
-              <li>
-                <a
                   href="tel:+914865263008"
                   className="transition hover:text-gold-light"
                 >
@@ -174,6 +166,14 @@ export function Footer() {
                   className="transition hover:text-gold-light"
                 >
                   +91 94000 07878
+                </a>
+              </li>
+              <li>
+                <a
+                  href="tel:+918136939909"
+                  className="transition hover:text-gold-light"
+                >
+                  +91 81369 39909
                 </a>
               </li>
               <li>

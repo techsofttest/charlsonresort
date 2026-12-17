@@ -1,6 +1,9 @@
 
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
+import { Header } from "@/components/global/Header";
+import { Footer } from "@/components/global/Footer";
+import { FloatingContact } from "@/components/global/FloatingContact";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -49,7 +52,10 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
+        <Header />
         {children}
+        <Footer />
+        <FloatingContact />
       </body>
     </html>
   );

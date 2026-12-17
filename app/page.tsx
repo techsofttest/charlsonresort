@@ -1,6 +1,3 @@
-import { Header } from "@/components/global/Header";
-import { Footer } from "@/components/global/Footer";
-import { FloatingContact } from "@/components/global/FloatingContact";
 import { Hero } from "@/components/home/Hero";
 import { Introduction } from "@/components/home/Introduction";
 import { Rooms } from "@/components/home/Rooms";
@@ -14,7 +11,6 @@ import { Contact } from "@/components/home/Contact";
 export default function Home() {
   return (
     <div className="min-h-screen bg-cream text-charcoal">
-      <Header />
       <main>
         <Hero />
         <Introduction />
@@ -26,8 +22,6 @@ export default function Home() {
         <Reviews />
         <Contact />
       </main>
-      <Footer />
-      <FloatingContact />
     </div>
   );
 }

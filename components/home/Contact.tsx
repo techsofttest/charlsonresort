@@ -27,14 +27,14 @@ export function Contact() {
               <div>
                 <p className="text-sm text-muted">Call us</p>
                 <div className="mt-1 flex flex-col gap-1 text-lg font-semibold">
-                  <a href="tel:+918136939909" className="transition hover:text-gold">
-                    +91 81369 39909
-                  </a>
                   <a href="tel:+914865263008" className="transition hover:text-gold">
                     +91 4865 263 008
                   </a>
                   <a href="tel:+919400007878" className="transition hover:text-gold">
                     +91 94000 07878
+                  </a>
+                  <a href="tel:+918136939909" className="transition hover:text-gold">
+                    +91 81369 39909
                   </a>
                 </div>
               </div>
@@ -91,11 +91,12 @@ export function Contact() {
           className="relative h-[460px] overflow-hidden rounded-xl bg-cream sm:h-[600px]"
         >
           <iframe
-            title="Map showing Munnar, Kerala"
-            src="https://www.google.com/maps?q=Munnar,Kerala,India&output=embed"
+            title="Map showing Charlson Resort, Munnar"
+            src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3928.923896242986!2d77.0412860750315!3d10.023138990083428!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTDCsDAxJzIzLjMiTiA3N8KwMDInMzcuOSJF!5e0!3m2!1sen!2sin!4v1797419059419!5m2!1sen!2sin"
             className="absolute inset-0 h-full w-full border-0 grayscale-[20%]"
+            allowFullScreen
             loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
+            referrerPolicy="strict-origin-when-cross-origin"
           />
         </motion.div>
       </div>
