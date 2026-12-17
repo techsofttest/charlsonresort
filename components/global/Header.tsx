@@ -55,11 +55,10 @@ export function Header() {
                 <Link
                   key={label}
                   href={href}
-                  className={`rounded-full px-3.5 py-2 text-sm font-medium transition ${
-                    isActive
-                      ? "border border-white/60 bg-white/15 text-white"
-                      : "text-white/90 hover:bg-white/10 hover:text-white"
-                  }`}
+                  className={`rounded-full px-3.5 py-2 text-sm font-medium transition ${isActive
+                    ? "border border-white/60 bg-white/15 text-white"
+                    : "text-white/90 hover:bg-white/10 hover:text-white"
+                    }`}
                 >
                   {label}
                 </Link>
@@ -75,7 +74,7 @@ export function Header() {
               <Phone size={16} />
               +91 81369 39909
             </a>
-            <Button href="#booking" variant="primary" tone="light" size="sm">
+            <Button href="/hotel" variant="primary" tone="light" size="sm">
               Book your stay
             </Button>
           </div>
@@ -90,9 +89,8 @@ export function Header() {
         </div>
 
         <div
-          className={`relative z-20 mx-auto translate-y-1/2 rounded-2xl bg-white shadow-lg transition-all duration-300 origin-top ${
-            scrolled ? "-mt-12 max-w-3xl scale-95" : "-mt-10 max-w-4xl scale-100"
-          }`}
+          className={`relative z-20 mx-auto translate-y-1/2 rounded-2xl bg-white shadow-lg transition-all duration-300 origin-top ${scrolled ? "-mt-12 max-w-3xl scale-95" : "-mt-10 max-w-4xl scale-100"
+            }`}
         >
           <BookingForm />
         </div>
@@ -118,7 +116,7 @@ export function Header() {
               </Link>
             ))}
             <Button
-              href="#booking"
+              href="/hotel"
               variant="primary"
               tone="light"
               size="lg"
